@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls, Html } from "@react-three/drei";
 import type { WebGLRenderer } from "three";
 import { Badge, Button, Card, CardContent } from "../components/ui/primitives";
@@ -23,6 +23,18 @@ function hasWebGL(): boolean {
   } catch {
     return false;
   }
+}
+
+// Pull the camera back far enough that all five gates fit the canvas width.
+function FitCamera() {
+  const camera = useThree((s) => s.camera);
+  const { width, height } = useThree((s) => s.size);
+  useEffect(() => {
+    const halfRow = 10.2; // outermost gate (x = ±8), its enlarged ring and a margin
+    const halfFov = (45 * Math.PI) / 360;
+    camera.position.setLength(Math.max(10, halfRow / (Math.tan(halfFov) * (width / height))));
+  }, [camera, width, height]);
+  return null;
 }
 
 export default function Game3DPage() {
@@ -84,8 +96,9 @@ export default function Game3DPage() {
                   <color attach="background" args={["#0b1c2c"]} />
                   <ambientLight intensity={0.7} />
                   <directionalLight position={[6, 8, 4]} intensity={1.2} />
+                  <FitCamera />
                   <Scene active={active} onSelect={setActive} />
-                  <OrbitControls makeDefault enablePan={false} minDistance={5} maxDistance={16} />
+                  <OrbitControls makeDefault enablePan={false} minDistance={5} maxDistance={45} />
                 </Canvas>
               </Suspense>
             )}
