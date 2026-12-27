@@ -44,6 +44,13 @@ export function Markdown({ source }: { source: string }) {
       continue;
     }
 
+    const image = line.match(/^!\[(.*)\]\(([\w.-]+)\)$/);
+    if (image) {
+      out.push(<img key={`k${key++}`} src={`${import.meta.env.BASE_URL}content/books/${image[2]}`} alt={image[1]} loading="lazy" className="my-4 h-auto max-w-full" />);
+      i += 1;
+      continue;
+    }
+
     if (line.startsWith("> ")) {
       out.push(
         <blockquote key={`k${key++}`} className="my-4 rounded-r-lg border-l-4 border-teal bg-teal-light/60 px-4 py-3 text-sm">

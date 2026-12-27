@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Search, BookMarked, GraduationCap, FileText } from "lucide-react";
 import { Badge, Card, CardContent } from "../components/ui/primitives";
 import { Markdown } from "../components/Markdown";
+import { BookReader } from "../components/BookReader";
 import { useRigor, type RigorLevel } from "../context/RigorContext";
 import {
   TUTORIAL_PARTS, MODULE_FILTERS,
@@ -10,7 +11,7 @@ import {
 } from "../lib/content";
 import { cn } from "../lib/utils";
 
-type Source = "tutorials" | "book" | "student";
+type Source = "tutorials" | "fullbook" | "workbook" | "book" | "student";
 
 const RIGOR_BADGE: Record<RigorLevel, { label: string; variant: "default" | "info" | "warn" }> = {
   applied: { label: "Applied", variant: "default" },
@@ -44,7 +45,7 @@ export default function ReaderPage() {
             const outline = await loadBookOutline();
             if (!cancelled) setBook(outline);
           }
-        } else {
+        } else if (source === "student") {
           if (guide.length === 0) {
             const entries = await loadStudentGuide();
             if (!cancelled) setGuide(entries);
@@ -93,7 +94,7 @@ export default function ReaderPage() {
         <div>
           <h1 className="font-display text-3xl font-bold text-ink">Reader</h1>
           <p className="mt-1 text-sm text-slatey">
-            Tutorials, the book's structure, and the student guide. Sections hidden at your rigor level are grayed out —
+            Tutorials, the full book and workbook, a book outline, and the student guide. Sections hidden at your rigor level are grayed out —
             raise the toggle in the header to reveal Analytical and Deep-Dive material.
           </p>
         </div>
@@ -103,7 +104,9 @@ export default function ReaderPage() {
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Reader source">
         {([
           ["tutorials", "Tutorial series", FileText],
-          ["book", "Main book outline", BookMarked],
+          ["fullbook", "Main book", BookMarked],
+          ["workbook", "Workbook", FileText],
+          ["book", "Book outline", BookMarked],
           ["student", "Student guide", GraduationCap],
         ] as const).map(([id, label, Icon]) => (
           <button
@@ -178,6 +181,9 @@ export default function ReaderPage() {
           </Card>
         </div>
       )}
+
+      {source === "fullbook" && <BookReader key="main" file="main-book.md" query={query} />}
+      {source === "workbook" && <BookReader key="wb" file="companion-workbook.md" query={query} />}
 
       {source === "book" && (
         <div className="space-y-4">
