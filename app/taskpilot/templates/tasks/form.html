@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit task' if mode == 'edit' else 'New task' }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ 'Edit task' if mode == 'edit' else 'New task' }}</h1>
+  <a class="btn btn-ghost" href="{{ url_for('tasks.index') }}">Back to tasks</a>
+</div>
+
+<form class="card form-card" method="post"
+      action="{{ url_for('tasks.edit', task_id=task['id']) if mode == 'edit' else url_for('tasks.create') }}">
+  <label for="title">Title <span class="req">*</span></label>
+  <input id="title" name="title" type="text" maxlength="120" required
+         value="{{ task.get('title', '') }}" placeholder="What needs to happen?">
+
+  <label for="details">Details</label>
+  <textarea id="details" name="details" rows="4"
+            placeholder="Context, links, acceptance notes…">{{ task.get('details', '') }}</textarea>
+
+  <div class="form-grid">
+    <div>
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        {% for value in ['todo', 'doing', 'done'] %}
+        <option value="{{ value }}" {% if task.get('status', 'todo') == value %}selected{% endif %}>{{ value }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="priority">Priority</label>
+      <select id="priority" name="priority">
+        <option value="1" {% if task.get('priority', 2) == 1 %}selected{% endif %}>1 · High</option>
+        <option value="2" {% if task.get('priority', 2) == 2 %}selected{% endif %}>2 · Normal</option>
+        <option value="3" {% if task.get('priority', 2) == 3 %}selected{% endif %}>3 · Low</option>
+      </select>
+    </div>
+    <div>
+      <label for="due_date">Due date</label>
+      <input id="due_date" name="due_date" type="date" value="{{ task.get('due_date') or '' }}">
+    </div>
+  </div>
+
+  <button class="btn btn-primary" type="submit">{{ 'Save changes' if mode == 'edit' else 'Create task' }}</button>
+</form>
+{% endblock %}

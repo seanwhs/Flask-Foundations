@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Server error{% endblock %}
+{% block content %}
+<div class="card error-card">
+  <h1>500 · Something went wrong</h1>
+  <p>The error has been logged. Please try again; if it keeps happening, check the server logs for details.</p>
+  <p><a class="btn btn-primary" href="{{ url_for('tasks.index') }}">Back to your tasks</a></p>
+</div>
+{% endblock %}

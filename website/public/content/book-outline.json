@@ -1,0 +1,480 @@
+{
+  "kind": "flask-foundations-book-outline",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Why Flask — and the Web's One Big Idea",
+      "fourQuestions": [
+        "What? A program that receives HTTP requests and returns HTTP responses.",
+        "Why? Because HTTP is the one protocol every client already speaks.",
+        "When? Whenever two processes must exchange structured information across a network.",
+        "How? A listening socket, a router that maps paths to code, and your code producing bytes with a status code."
+      ],
+      "keyConcepts": [
+        "The five-stage request/response cycle is the whole discipline; frameworks are dialects of it.",
+        "Micro = scope, not capability: routing, request/response, Jinja — the rest is your explicit choice.",
+        "Route vs view vs endpoint: the binding, the function, and the name Flask uses for it.",
+        "Beginners lose most debugging time to environment mixups — Figure 1.4 sets the labs' priorities."
+      ],
+      "sections": [
+        {
+          "id": "ch1-s1",
+          "chapter": 1,
+          "title": "1.1 The one big idea: request in, response out",
+          "rigor": "applied",
+          "paragraphs": [
+            "Every web framework is an elaboration of one loop: request arrives, the router matches it to a declared rule, your view runs, a template or JSON structure is built, and a response leaves with a status code.",
+            "It is worth refusing to move on until this feels boring — every later chapter makes exactly one slice of this loop easier, safer, or more structured."
+          ]
+        },
+        {
+          "id": "ch1-s2",
+          "chapter": 1,
+          "title": "1.2 What Flask is — and deliberately is not",
+          "rigor": "applied",
+          "paragraphs": [
+            "Microframework means scope: the core ships routing, request/response objects, and template rendering; it deliberately omits a database layer, a user system, and an admin generator.",
+            "The consequence is responsibility — nothing stops you from building the unsafe version, which is why the conventions (factory, blueprints, tests) exist and why this book transfers them on purpose."
+          ]
+        },
+        {
+          "id": "ch1-s3",
+          "chapter": 1,
+          "title": "1.4 DD — Why learn Flask first",
+          "rigor": "deep",
+          "paragraphs": [
+            "The honest answer has three parts: transfer (everything learned is portable to Django, FastAPI, or any stack), prevalence in exactly the environments this course trains for, and legibility — small, clear codebases are where AI agents are genuinely useful and where review is cheap."
+          ]
+        }
+      ],
+      "checkpoint": [
+        "State the request/response cycle in one sentence, naming all five stages.",
+        "What three jobs does Flask's core actually do, and name two jobs it deliberately leaves out.",
+        "Distinguish route, view, and endpoint — one line each."
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Setting Up Like a Professional",
+      "fourQuestions": [
+        "What? An isolated Python installation per project plus a running Flask process.",
+        "Why? Projects need different package versions and reproducible setups.",
+        "When? Before the first pip install, every project, no exceptions.",
+        "How? python3 -m venv .venv, activate, pinned installs, flask run --debug."
+      ],
+      "keyConcepts": [
+        "The terminal prompt tells you which environment you are in — the first debugging habit.",
+        "Pinned requirements make builds reproducible across laptops, training rooms, and CI.",
+        "debug=True reloads, shows interactive tracebacks, and exposes a console that executes code — dev-only.",
+        "127.0.0.1 is loopback: only your machine can connect."
+      ],
+      "sections": [
+        {
+          "id": "ch2-s1",
+          "chapter": 2,
+          "title": "2.1 Why isolation is non-negotiable",
+          "rigor": "applied",
+          "paragraphs": [
+            "A virtual environment gives each project its own interpreter view and site-packages, so dependencies cannot collide across projects.",
+            "The number-one beginner time sink is ModuleNotFoundError from the wrong environment — the prompt check habit ends a third of debugging sessions in under a minute."
+          ]
+        },
+        {
+          "id": "ch2-s2",
+          "chapter": 2,
+          "title": "2.4 The development server and what --debug really does",
+          "rigor": "analytical",
+          "paragraphs": [
+            "The debug flag does three things: reloads on source changes, renders full interactive tracebacks, and exposes a PIN-protected console on those pages where anyone reachable can execute code.",
+            "That third behavior is why the flag is radioactive in production — Chapter 11 and Lab 9 install the replacements."
+          ]
+        }
+      ],
+      "checkpoint": [
+        "What does a virtual environment isolate, and what command creates one?",
+        "Name the three things debug=True does and the reason one of them is dangerous beyond your laptop.",
+        "Why pin dependency versions, and where do the pins live in this repository?"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Routing: The Front Door",
+      "fourQuestions": [
+        "What? The mapping from URL pattern and method to a Python function.",
+        "Why? Something must decide what GET /tasks/7 means before any code runs.",
+        "When? Declared once at startup, consulted on every request.",
+        "How? Decorators register rules; converters constrain segments; url_for reverses the map."
+      ],
+      "keyConcepts": [
+        "Converters reject bad segments at the router — /tasks/abc 404s before the view runs.",
+        "Destructive endpoints are POST-only: crawlers, previews, and prefetchers fire GETs.",
+        "url_for builds URLs from endpoint names: prefix-safe, escaped, rename-proof.",
+        "flask routes is the route map made visible — the first diagnostic for any URL misbehavior."
+      ],
+      "sections": [
+        {
+          "id": "ch3-s1",
+          "chapter": 3,
+          "title": "3.6 DD — The anatomy of an HTTP exchange",
+          "rigor": "deep",
+          "paragraphs": [
+            "A request is a request line, headers, and an optional body; a response is a status line, headers, and a body. Flask's request object is the parsed request; your return value becomes the parsed response.",
+            "Cookie attributes (HttpOnly, SameSite, Secure) are security decisions riding ordinary headers — Flask sets HttpOnly on the session by default."
+          ]
+        },
+        {
+          "id": "ch3-s2",
+          "chapter": 3,
+          "title": "3.8 URLs are an interface",
+          "rigor": "applied",
+          "paragraphs": [
+            "URLs outlive pages: nouns for resources, verbs only in the method, plural collections, one nesting level, lowercase with dashes.",
+            "When a route must change, keep the old pattern and redirect (308 for method-preserving moves) with a sunset date."
+          ]
+        }
+      ],
+      "checkpoint": [
+        "What does the <int:task_id> converter guarantee, and what happens for /tasks/abc?",
+        "Why are TaskPilot's delete and status endpoints POST-only?",
+        "What does url_for gain you over f-string URLs — name two properties."
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Templates with Jinja",
+      "fourQuestions": [
+        "What? Jinja turns data plus a template into a finished page, escaping everything untrusted by default.",
+        "Why? Hand-built HTML strings are unreadable and are how XSS happens.",
+        "When? Any HTML response beyond a trivial greeting.",
+        "How? render_template with inheritance, {{ }} expressions, {% %} statements."
+      ],
+      "keyConcepts": [
+        "Auto-escaping renders user data as text — the default XSS defense; | safe is the deliberate opt-out.",
+        "Inheritance centralizes head, nav, flash area, and footer in base.html.",
+        "Flashes are one-shot messages stored in the signed session and consumed on first display.",
+        "The sandbox keeps templates from becoming execution environments — pass plain data, keep logic in views."
+      ],
+      "sections": [
+        {
+          "id": "ch4-s1",
+          "chapter": 4,
+          "title": "4.6 Context processors",
+          "rigor": "analytical",
+          "paragraphs": [
+            "Context processors merge a dictionary into every template's context — for genuinely global data; view-specific data still travels through render_template arguments.",
+            "When a processor starts querying the database on every request, the data was view-specific all along."
+          ]
+        },
+        {
+          "id": "ch4-s2",
+          "chapter": 4,
+          "title": "4.9 DD — Why the template sandbox matters",
+          "rigor": "deep",
+          "paragraphs": [
+            "Jinja's sandboxed expression language can iterate and format but cannot import modules or execute arbitrary Python — sandbox escapes are a real vulnerability class, and the defense is keeping the trusted/untrusted boundary visible.",
+            "Practical rules: pass dicts and lists, not live connections; logic belongs in views."
+          ]
+        }
+      ],
+      "checkpoint": [
+        "What does auto-escaping protect, and what is the only sanctioned way to bypass it?",
+        "How do flash messages survive a redirect, and what happens on the second render?",
+        "Name three things template inheritance centralises."
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Forms: Reading Users Without Trusting Them",
+      "fourQuestions": [
+        "What? HTML forms POST fields; Flask exposes them; your code validates everything before use.",
+        "Why? Input is the border of your system — client hints are advisory.",
+        "When? Every write; reads use query strings.",
+        "How? Validate; on error re-render with preserved input; on success flash and redirect (PRG)."
+      ],
+      "keyConcepts": [
+        "Allow-list validation fails closed: new values are rejected until deliberately accepted.",
+        "Post/Redirect/Get makes refresh and back unable to replay a write.",
+        "The curl proof shows validation is server-side — no browser required.",
+        "CSRF baseline: SameSite=Lax cookies; upgrade path is per-session tokens (Flask-WTF)."
+      ],
+      "sections": [
+        {
+          "id": "ch5-s1",
+          "chapter": 5,
+          "title": "5.5 Validation as data: the whitelist pattern",
+          "rigor": "applied",
+          "paragraphs": [
+            "Every rule in TaskPilot is an allow-list — status in a whitelist, priority 1-3, strict date format — never a block-list.",
+            "The same reasoning underlies CSP headers and the _safe_next redirect guard: deny by default, allow specifics."
+          ]
+        },
+        {
+          "id": "ch5-s2",
+          "chapter": 5,
+          "title": "5.7 File uploads — the one form type deferred",
+          "rigor": "analytical",
+          "paragraphs": [
+            "Uploads change validation to four layers: extension (ignorable), declared MIME (client-controlled), content (parse it), and size budget (enforce at proxy and server).",
+            "Floor rules if you add them early: store outside the web root with random names, serve through an authorization-checking route, re-encode images server-side."
+          ]
+        }
+      ],
+      "checkpoint": [
+        "Where do Flask's form fields, query parameters, and JSON bodies each surface?",
+        "Explain Post/Redirect/Get to a colleague in three sentences.",
+        "Why is server-side validation still required when the HTML has required and maxlength?"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Data: SQLite and the Per-Request Connection",
+      "fourQuestions": [
+        "What? A relational database accessed through the standard sqlite3 module, one connection per request.",
+        "Why? Real applications need durable, queried, constrained data — SQLite provides it with zero server setup.",
+        "When? Single-server apps and everything until cross-machine write concurrency hurts.",
+        "How? schema.sql defines tables; get_db() stores the connection on g; teardown closes it; every query is parameterised."
+      ],
+      "keyConcepts": [
+        "One connection per request on flask.g, closed on teardown even on exceptions.",
+        "sqlite3.Row makes rows dict-like — templates and the API depend on it.",
+        "PRAGMA foreign_keys = ON per connection, or CASCADE is decorative.",
+        "CHECK constraints reject invalid statuses at the database — defense in depth that runs forever."
+      ],
+      "sections": [
+        {
+          "id": "ch6-s1",
+          "chapter": 6,
+          "title": "6.4 Parameterised queries: the line you never cross",
+          "rigor": "applied",
+          "paragraphs": [
+            "Placeholders send data separately from code, so input can never be parsed as SQL logic — the safe form costs less effort forever after Lab 5's exploit exercise.",
+            "commit() is part of every write: the implicit transaction ends at request teardown, and an uncommitted row simply vanishes."
+          ]
+        },
+        {
+          "id": "ch6-s2",
+          "chapter": 6,
+          "title": "6.10 Schema evolution after day one",
+          "rigor": "analytical",
+          "paragraphs": [
+            "init-db creates; migrations change: small, named, forward-only steps applied by a command that records what ran — rehearsed against production-shaped data before production.",
+            "SQLite's file format makes rehearsal trivial, which is exactly why it is the right teacher for the habit."
+          ]
+        }
+      ],
+      "checkpoint": [
+        "What does sqlite3.Row change about query results, and what depended on it in Chapter 4?",
+        "Why is PRAGMA foreign_keys = ON required per connection?",
+        "Describe the one-line fix for string-built SQL and the vulnerability it removes."
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Structure: Blueprints and the Application Factory",
+      "fourQuestions": [
+        "What? create_app(test_config) builds configured instances; blueprints bundle features that register onto any instance.",
+        "Why? Tests need per-run configuration; one growing app.py defeats review and testing.",
+        "When? From two features or one test onward.",
+        "How? Modules define Blueprint(...) objects; the factory imports and registers them."
+      ],
+      "keyConcepts": [
+        "The factory earns its keep the day you write the first test: fresh app, temporary database, known secret per test.",
+        "instance/ holds runtime state; .gitignore keeps it out of the repository.",
+        "Imports live inside create_app — the circular-import dissolution.",
+        "Dependencies point from features toward infrastructure, never sideways."
+      ],
+      "sections": [
+        {
+          "id": "ch7-s1",
+          "chapter": 7,
+          "title": "7.7 Request hooks in order",
+          "rigor": "analytical",
+          "paragraphs": [
+            "before-request runs first (identity loading), the view runs, after-request runs with the response (security headers stamped on every response including errors), teardown runs last even on exceptions (connection closing).",
+            "Placement rules: cross-cutting response policy goes in after-request; must-happen-on-failure work goes in teardown."
+          ]
+        }
+      ],
+      "checkpoint": [
+        "What problem does create_app(test_config) solve that a module-level app cannot?",
+        "What belongs in instance/ and what must never go there?",
+        "Why do blueprint imports sit inside the factory function?"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Sessions, Passwords, and the Auth Flow",
+      "fourQuestions": [
+        "What? Proving identity once and carrying the proof across requests.",
+        "Why? Everything user-specific needs a known actor.",
+        "When? Before building any owned resource.",
+        "How? Werkzeug hashes; signed session cookies; before_app_request loads g.user."
+      ],
+      "keyConcepts": [
+        "Hashes are one-way, salted, and slow; verification re-derives and compares.",
+        "The session is a signed cookie: readable, tamper-evident; one field (user_id) stored.",
+        "session.clear() before login/logout is the fixation defense.",
+        "_safe_next accepts only same-site paths — //host is protocol-relative and rejected; pinned by a test."
+      ],
+      "sections": [
+        {
+          "id": "ch8-s1",
+          "chapter": 8,
+          "title": "8.8 Authentication vs authorization",
+          "rigor": "analytical",
+          "paragraphs": [
+            "Authentication answers who you are (hash-verified login, signed session); authorization answers what you may do — in TaskPilot the ownership predicate in every query.",
+            "Hiding buttons is cosmetic; the WHERE owner_id = ? clause is the enforcement. Foreign resources return 404 to avoid existence leaks."
+          ]
+        },
+        {
+          "id": "ch8-s2",
+          "chapter": 8,
+          "title": "8.9 Failed logins, lockouts, and the honest minimum",
+          "rigor": "analytical",
+          "paragraphs": [
+            "The floor for anything exposed beyond localhost: rate-limit failed logins per account and per IP, keep the generic error message, log failures with context for alerting.",
+            "Lockout policies trade guessing resistance for denial-of-service against a chosen victim — modern defaults favor rate limits plus second factors."
+          ]
+        }
+      ],
+      "checkpoint": [
+        "Why hash rather than encrypt passwords, and what does the salt accomplish?",
+        "What can a user do to their session cookie, and what happens?",
+        "Recite the two-line rule for validating a next redirect target."
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Building the JSON API",
+      "fourQuestions": [
+        "What? The same task data exposed as /api/v1 endpoints exchanging JSON with programs.",
+        "Why? Test suites, dashboards, cron jobs, and AI agents consume contracts, not HTML.",
+        "When? As soon as a second client exists — including your own test suite.",
+        "How? Versioned prefix, one error shape, honest status codes, session auth reused."
+      ],
+      "keyConcepts": [
+        "One error shape everywhere: {\"error\": {\"code\", \"message\"}} — even framework 404s on /api/*.",
+        "201 carries Location; 204 is empty; foreign resources 404 without existence leaks.",
+        "Validation rules describe the data, not the client — form and API enforce the same rules.",
+        "Robust clients check content types, route errors by code, respect Location, time out, and log request IDs."
+      ],
+      "sections": [
+        {
+          "id": "ch9-s1",
+          "chapter": 9,
+          "title": "9.6 DD — Idempotency",
+          "rigor": "deep",
+          "paragraphs": [
+            "GET is idempotent by definition; DELETE in effect; PATCH setting fields is idempotent while incrementing is not; POST is fundamentally non-idempotent — clients retry the safe ones, and request IDs turn POST into an upsert when that matters.",
+            "Designing the retry story before the outage, and encoding it in tests, is what separates a contract from a wish."
+          ]
+        }
+      ],
+      "checkpoint": [
+        "Why version the API prefix, and where do clients check compatibility?",
+        "Why does a foreign task return 404 rather than 403?",
+        "What must accompany a 201, and why?"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Testing: From Hope to Proof",
+      "fourQuestions": [
+        "What? Automated checks that run the app in-process — 48 tests in about three seconds.",
+        "Why? \u201cSeems to work\u201d is not a deploy gate; tests are the specification.",
+        "When? Every feature, alongside the code.",
+        "How? Fixtures build a fresh app + temporary database per test; the client plays the browser."
+      ],
+      "keyConcepts": [
+        "The pyramid is a budget: unit for pure logic, integration for routes+templates+DB, E2E smoke in CI.",
+        "Isolation, determinism, and speed are what keep the suite in the inner loop.",
+        "Parametrize boundary cases — including the DONE case-sensitivity trap.",
+        "Fakes for network, never for your own database or routes."
+      ],
+      "sections": [
+        {
+          "id": "ch10-s1",
+          "chapter": 10,
+          "title": "10.6 Coverage: a smoke detector, not a goal",
+          "rigor": "analytical",
+          "paragraphs": [
+            "Coverage finds unexecuted lines; 100% is achievable while asserting nothing. The honest hierarchy: does the suite fail when behavior breaks?",
+            "Use the report to find dark corners — TaskPilot's error templates and referrer fallback each got a test once noticed."
+          ]
+        }
+      ],
+      "checkpoint": [
+        "Why does every test need its own app instance and database?",
+        "What does yield in a fixture accomplish, and who runs the teardown?",
+        "Name the three bands of the pyramid and one example of each from this course."
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Deploying Without Fear",
+      "fourQuestions": [
+        "What? The same factory run by a WSGI server behind HTTPS with real secrets and logging.",
+        "Why? The dev server is single-threaded, unencrypted, and its debugger is a remote shell.",
+        "When? The moment anyone besides you depends on the app.",
+        "How? gunicorn \"taskpilot:create_app()\" behind an HTTPS proxy; SECRET_KEY from the environment; headers verified; backups restored once."
+      ],
+      "keyConcepts": [
+        "The dev/prod divide is a checklist: server, debugger, secret, TLS, errors, database, changes.",
+        "The factory pays a final dividend: gunicorn imports and calls it per worker.",
+        "Security headers deploy from the after_request hook and are pinned by tests.",
+        "An untested backup is a rumor: restore into scratch and run the suite against it."
+      ],
+      "sections": [
+        {
+          "id": "ch11-s1",
+          "chapter": 11,
+          "title": "11.6 DD — Behind the proxy",
+          "rigor": "deep",
+          "paragraphs": [
+            "The proxy terminates TLS and speaks HTTP on a private port: url_for(_external=True) needs ProxyFix, client IPs arrive as X-Forwarded-For (trust only from your own proxy), and proxy timeouts bound uploads and WebSockets.",
+            "None of it touches the app's logic — the factory stays deployment-agnostic by design."
+          ]
+        }
+      ],
+      "checkpoint": [
+        "Name the three functions of debug=True and the one that is fatal in production.",
+        "Why does \"taskpilot:create_app()\" work with gunicorn?",
+        "Give two criteria that say \u201cmove off SQLite now\u201d."
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Capstone: From Sandbox to Production",
+      "fourQuestions": [
+        "What? A review of the finished system and the judgment built while making it.",
+        "Why? Courses end; engineering does not.",
+        "When? Now — and after every future ship.",
+        "How? Architecture review, the sandbox mapping, the AI working style, and the 30-day plan."
+      ],
+      "keyConcepts": [
+        "The readiness ladder: runs locally → tests define behavior → secrets and errors handled → hardened headers/backups/logging → CI gate deploys only what passes.",
+        "The client-side sandbox proves the domain model is clean: SQLite behind Flask, IndexedDB behind React.",
+        "AI agents are reliable where an oracle (the suite) and visible contracts exist; dangerous where they invent rules — review remains non-negotiable.",
+        "Week 7 arrives as advisories, export requests, and slow dashboards — structure absorbs change."
+      ],
+      "sections": [
+        {
+          "id": "ch12-s1",
+          "chapter": 12,
+          "title": "12.5 Three fictional production stories (sample scenarios)",
+          "rigor": "applied",
+          "paragraphs": [
+            "The debugger that shipped, the query that trusted the URL, the migration that held its breath — fictional sample cases, each mapped to the chapter that prevents it.",
+            "The mapping is the point: every war story in production is a checklist line somewhere."
+          ]
+        }
+      ],
+      "checkpoint": [
+        "Name the five rungs of the production-readiness ladder and TaskPilot's position on it.",
+        "What makes AI agents reliable on a codebase like this one — and what makes them dangerous?",
+        "What single property of the domain model made the client-side sandbox cheap to build?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "kind": "flask-foundations-student-guide",
+  "entries": [
+    {
+      "id": "welcome",
+      "title": "Welcome to the Workshop",
+      "body": [
+        "This guide is your pocket companion for the two-day Flask Foundations workshop. It tells you what to prepare, summarizes each module in plain language, and leaves you with labs, checkpoints, a glossary, and a 30-day action plan. Your full reference set is the main book and the companion workbook — this guide is the map you keep open on the desk.",
+        "The one rule that shapes everything: verification beats narration. Every lab ends with a checklist of things you can prove — a status code, a test count, a transcript. Green checklists are the course's currency; opinions about code are not."
+      ]
+    },
+    {
+      "id": "prep",
+      "title": "Preparation checklist (complete before Day 1)",
+      "body": [
+        "1. Install Python 3.10+ and confirm python3 --version. 2. Unpack the course repository and run cd app && pytest — expect 48 passed in about three seconds. 3. Confirm you can create a virtualenv and pip install flask==3.1.3 (this tests the network too). 4. Skim book Chapter 1 and the workbook's How-to-use section. 5. Bring: laptop, charger, and one real task you wish your team tracked — you will build the thing that tracks it."
+      ]
+    },
+    {
+      "id": "modules",
+      "title": "Module summaries",
+      "body": [
+        "Modules 1–2 (cycle & environment): every web app is request in → response out, five stages. Your virtualenv isolates the project; debug=True reloads and shows tracebacks — dev-only, and you will learn exactly why in Lab 9.",
+        "Modules 3–4 (routing & templates): routes map URLs to functions with typed converters (<int:task_id> rejects /tasks/abc with 404 before your code runs). Jinja templates extend one base layout and escape everything automatically; flashes are one-shot messages across a redirect.",
+        "Modules 5–6 (forms & data): the server re-checks everything with allow-list rules; success redirects (Post/Redirect/Get) so refresh cannot replay a write. SQLite stores real tables with real constraints; every query is parameterised — Lab 5 makes you exploit the f-string version before fixing it in one line.",
+        "Modules 7–8 (structure & auth): the factory builds configured apps (that is what tests need); blueprints keep features separate. Passwords are hashed, the session is a signed cookie, session.clear() on login kills fixation, and the next redirect is guarded against //evil.example.",
+        "Modules 9–10 (API & tests): the same data as JSON at /api/v1 with one error shape and honest status codes (201 + Location, 204, 404 for foreign ids). The 48-test suite builds a fresh app and throwaway database per test — three seconds, full proof.",
+        "Modules 11–12 (ship & capstone): gunicorn behind HTTPS, secrets from the environment, headers stamped on every response, backups you have restored once. The readiness ladder (5 rungs) is how you will grade every future app — TaskPilot ends on rung five."
+      ]
+    },
+    {
+      "id": "labs",
+      "title": "Lab quick reference",
+      "body": [
+        "Lab 1 — environment & first app: prove 200 OK from curl, record the venv error transcript, switch ports. Lab 2 — routing gym: five curl transcripts including 404/405/308, predict the route table. Lab 3 — templates: escaped-source proof, flash-once semantics. Lab 4 — form hardening: server-side validation via curl, PRG, XSS bypass fixed and tested.",
+        "Lab 5 — the injection trap: build the vulnerable search, exploit it, fix with placeholders, pin with a test. Lab 6 — blueprint refactor: identical behavior proven by re-running every transcript; factory tests green. Lab 7 — auth flow: hash inspection, cookie tamper, open-redirect blocked. Lab 8 — API contract: full table walked with curl, eight contract tests. Lab 9 — the debug-mode deployment: six faults found and ranked, corrected launch verified on gunicorn.",
+        "Universal rubric: verification checklist 5 points · process discipline 3 points · written reflection 2 points. Observable behavior over effort."
+      ]
+    },
+    {
+      "id": "checkpoints",
+      "title": "Checkpoints — test yourself",
+      "body": [
+        "At the end of each book chapter, answer the three checkpoint questions closed-book, out loud. Then compare with the workbook's Answer Keys A–C. The bar for full credit: name the mechanism and one consequence. Sample: “Converters reject bad segments at the router, so /tasks/abc returns 404 before the view runs” — mechanism plus consequence."
+      ]
+    },
+    {
+      "id": "glossary",
+      "title": "Glossary — the twenty terms",
+      "body": [
+        "route · view · endpoint · blueprint · factory pattern · instance folder · flash · auto-escaping · Post/Redirect/Get · parameterised query · migration · session cookie · password hash · session fixation · open redirect · CSRF · XSS · 404-by-ownership · fixture · WSGI. Definitions live in Appendix A of the main book; the reader links each concept to its chapter."
+      ]
+    },
+    {
+      "id": "action-plan",
+      "title": "Your 30-day action plan",
+      "body": [
+        "Week 1 — rebuild: TaskPilot from Part 0 of the tutorials without the walkthrough open; consult the reference app only when stuck. What you can rebuild, you own.",
+        "Week 2 — extend: add comments to tasks through the full loop (schema → validation → API → tests → UI) using the workbook's capstone worksheet.",
+        "Week 3 — ship: deploy to a free-tier host behind HTTPS; run Lab 9's checklist against the real deployment; perform one backup restore.",
+        "Week 4 — improve deliberately: add one dependency (Flask-WTF for CSRF), migrate one form, keep the suite green, and write the PR description for your future self. Then teach one colleague Parts 1–3 — the questions they ask will point you to exactly the chapter you need to reread."
+      ]
+    }
+  ]
+}

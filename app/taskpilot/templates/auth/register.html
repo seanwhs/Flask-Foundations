@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="auth-card card">
+  <h1>Create your account</h1>
+  <p class="muted">Usernames: 3-32 characters (letters, numbers, dots, dashes, underscores). Passwords: at least 8 characters.</p>
+  <form method="post">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" autocomplete="username" required>
+    <label for="display_name">Display name <span class="muted">(optional)</span></label>
+    <input id="display_name" name="display_name" type="text" autocomplete="name">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="new-password" required>
+    <button class="btn btn-primary" type="submit">Register</button>
+  </form>
+  <p class="auth-alt">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+</div>
+{% endblock %}

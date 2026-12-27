@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Your tasks{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Your tasks</h1>
+  <a class="btn btn-primary" href="{{ url_for('tasks.create') }}">+ New task</a>
+</div>
+
+<form class="filter-bar" method="get" action="{{ url_for('tasks.index') }}">
+  <label for="status">Status</label>
+  <select id="status" name="status">
+    <option value="all" {% if status_filter == 'all' %}selected{% endif %}>All</option>
+    <option value="todo" {% if status_filter == 'todo' %}selected{% endif %}>To do</option>
+    <option value="doing" {% if status_filter == 'doing' %}selected{% endif %}>Doing</option>
+    <option value="done" {% if status_filter == 'done' %}selected{% endif %}>Done</option>
+  </select>
+  <label for="priority">Priority</label>
+  <select id="priority" name="priority">
+    <option value="all" {% if priority_filter == 'all' %}selected{% endif %}>All</option>
+    <option value="1" {% if priority_filter == '1' %}selected{% endif %}>High</option>
+    <option value="2" {% if priority_filter == '2' %}selected{% endif %}>Normal</option>
+    <option value="3" {% if priority_filter == '3' %}selected{% endif %}>Low</option>
+  </select>
+  <button class="btn btn-ghost" type="submit">Apply filters</button>
+</form>
+
+{% if tasks %}
+<table class="task-table">
+  <thead>
+    <tr>
+      <th>Task</th><th>Status</th><th>Priority</th><th>Due</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for task in tasks %}
+    <tr>
+      <td class="cell-title">
+        <strong>{{ task['title'] }}</strong>
+        {% if task['details'] %}<span class="muted">{{ task['details'] }}</span>{% endif %}
+      </td>
+      <td><span class="badge badge-{{ task['status'] }}">{{ task['status'] }}</span></td>
+      <td>{{ priority_labels[task['priority']] }}</td>
+      <td>{{ task['due_date'] or '—' }}</td>
+      <td class="cell-actions">
+        {% if task['status'] != 'doing' %}
+        <form class="inline-form" method="post" action="{{ url_for('tasks.update_status', task_id=task['id']) }}">
+          <input type="hidden" name="status" value="doing">
+          <button class="btn btn-small" type="submit">▶ Doing</button>
+        </form>
+        {% endif %}
+        {% if task['status'] != 'done' %}
+        <form class="inline-form" method="post" action="{{ url_for('tasks.update_status', task_id=task['id']) }}">
+          <input type="hidden" name="status" value="done">
+          <button class="btn btn-small btn-ok" type="submit">✓ Done</button>
+        </form>
+        {% else %}
+        <form class="inline-form" method="post" action="{{ url_for('tasks.update_status', task_id=task['id']) }}">
+          <input type="hidden" name="status" value="todo">
+          <button class="btn btn-small" type="submit">↺ Reopen</button>
+        </form>
+        {% endif %}
+        <a class="btn btn-small" href="{{ url_for('tasks.edit', task_id=task['id']) }}">Edit</a>
+        <form class="inline-form" method="post" action="{{ url_for('tasks.delete', task_id=task['id']) }}">
+          <button class="btn btn-small btn-danger" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty-state">No tasks match these filters yet. Create your first task to get moving.</p>
+{% endif %}
+{% endblock %}

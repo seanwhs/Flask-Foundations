@@ -1,0 +1,102 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  audit-test-build-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - name: Install Python test dependencies
+        run: pip install -r app/requirements-dev.txt
+
+      - name: Run reference-app test suite (pytest)
+        working-directory: app
+        run: pytest
+
+      - name: Install portal dependencies (npm ci = lockfile parity)
+        working-directory: website
+        run: npm ci
+
+      - name: Run repository audits (FOSS, hygiene, schema, resilience)
+        run: node scripts/audit/audit-repo.mjs "$GITHUB_WORKSPACE"
+
+      - name: Run portal unit tests (Vitest)
+        working-directory: website
+        run: npm test
+
+      # The embedded sandbox ships prebuilt in website/public/app/ (relative
+      # base). Rebuild it first so the bundle is always current:
+      - name: Rebuild embedded sandbox bundle
+        working-directory: app/sandbox
+        run: |
+          npm ci
+          npm run build
+          rm -rf ../../website/public/app
+          mkdir -p ../../website/public/app
+          cp -r dist/* ../../website/public/app/
+
+      - name: Build portal with GitHub Pages base
+        working-directory: website
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/
+        run: npm run build
+
+      - name: Verify no root-absolute asset leaks in the built index
+        working-directory: website
+        run: |
+          ! grep -q 'src="/assets' dist/index.html || { echo "hard-coded /assets leak"; exit 1; }
+          grep -q '404.html' <(ls dist) && echo "404 fallback present"
+
+      - name: Install Playwright browser
+        working-directory: website
+        run: npx playwright install --with-deps chromium
+
+      - name: Run E2E smoke suite against the built portal
+        working-directory: website
+        env:
+          PLAYWRIGHT_BASE: /${{ github.event.repository.name }}/
+        run: |
+          # Serve dist under the same base path Pages will use.
+          npx vite preview --port 4173 --strictPort &
+          npx wait-on http://localhost:4173/${PLAYWRIGHT_BASE#/}index.html -t 30000 || npx wait-on http://localhost:4173/ -t 30000
+          npx playwright test --config playwright.config.ts
+        shell: bash
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

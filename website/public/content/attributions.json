@@ -1,0 +1,140 @@
+{
+  "kind": "flask-foundations-attributions",
+  "version": 1,
+  "license": {
+    "code": "MIT",
+    "media": "CC BY-SA 4.0",
+    "attribution": "Flask Foundations series by Sean Wong"
+  },
+  "assets": [
+    {
+      "id": "fig01-lifecycle",
+      "file": "figs/fig01-lifecycle.png",
+      "type": "diagram",
+      "tool": "matplotlib (Agg backend)",
+      "license": "CC BY-SA 4.0",
+      "usedIn": ["books/main-book.pdf (Figure 1.1)"],
+      "note": "Original diagram drawn for this series."
+    },
+    {
+      "id": "fig02-architecture",
+      "file": "figs/fig02-architecture.png",
+      "type": "diagram",
+      "tool": "matplotlib",
+      "license": "CC BY-SA 4.0",
+      "usedIn": ["books/main-book.pdf (Figure 7.2)"]
+    },
+    {
+      "id": "fig03-blueprints",
+      "file": "figs/fig03-blueprints.png",
+      "type": "diagram",
+      "tool": "matplotlib",
+      "license": "CC BY-SA 4.0",
+      "usedIn": ["books/main-book.pdf (Figure 7.1)"]
+    },
+    {
+      "id": "fig04-api-contract",
+      "file": "figs/fig04-api-contract.png",
+      "type": "diagram",
+      "tool": "matplotlib",
+      "license": "CC BY-SA 4.0",
+      "usedIn": ["books/main-book.pdf (Figure 9.1)"]
+    },
+    {
+      "id": "fig05-testing",
+      "file": "figs/fig05-testing.png",
+      "type": "diagram",
+      "tool": "matplotlib",
+      "license": "CC BY-SA 4.0",
+      "usedIn": ["books/main-book.pdf (Figure 10.1)"]
+    },
+    {
+      "id": "fig06-deployment",
+      "file": "figs/fig06-deployment.png",
+      "type": "diagram",
+      "tool": "matplotlib",
+      "license": "CC BY-SA 4.0",
+      "usedIn": ["books/main-book.pdf (Figure 11.1)"]
+    },
+    {
+      "id": "fig07-roadmap",
+      "file": "figs/fig07-roadmap.png",
+      "type": "chart",
+      "tool": "matplotlib",
+      "license": "CC BY-SA 4.0",
+      "usedIn": ["books/main-book.pdf (Figure 1.3)"],
+      "note": "Planned hours are illustrative sample data, not measured statistics."
+    },
+    {
+      "id": "fig08-debugtime",
+      "file": "figs/fig08-debugtime.png",
+      "type": "chart",
+      "tool": "matplotlib",
+      "license": "CC BY-SA 4.0",
+      "usedIn": ["books/main-book.pdf (Figure 1.4)"],
+      "note": "Illustrative sample data for course design."
+    },
+    {
+      "id": "fig09-sessionflow",
+      "file": "figs/fig09-sessionflow.png",
+      "type": "diagram",
+      "tool": "matplotlib",
+      "license": "CC BY-SA 4.0",
+      "usedIn": ["books/main-book.pdf (Figure 8.1)"]
+    },
+    {
+      "id": "fig10-sandbox",
+      "file": "figs/fig10-sandbox.png",
+      "type": "diagram",
+      "tool": "matplotlib",
+      "license": "CC BY-SA 4.0",
+      "usedIn": ["books/main-book.pdf (Figure 12.1)"]
+    },
+    {
+      "id": "cartoon01-request",
+      "file": "figs/cartoon01-request.png",
+      "type": "cartoon",
+      "tool": "AI-generated illustration (prompted and art-directed for this series)",
+      "license": "CC BY-SA 4.0",
+      "usedIn": ["books/main-book.pdf (Figure 1.2)"],
+      "note": "Synthetic illustration; no third-party artwork embedded."
+    },
+    {
+      "id": "cartoon02-injection",
+      "file": "figs/cartoon02-injection.png",
+      "type": "cartoon",
+      "tool": "AI-generated illustration",
+      "license": "CC BY-SA 4.0",
+      "usedIn": ["books/main-book.pdf (Figure 6.1)"]
+    },
+    {
+      "id": "cartoon03-deploy",
+      "file": "figs/cartoon03-deploy.png",
+      "type": "cartoon",
+      "tool": "AI-generated illustration",
+      "license": "CC BY-SA 4.0",
+      "usedIn": ["books/main-book.pdf (Figure 11.2)"]
+    },
+    {
+      "id": "sample-data",
+      "file": "app/taskpilot/seed.py",
+      "type": "dataset",
+      "license": "MIT",
+      "note": "All users and tasks are fictional sample data created for teaching."
+    },
+    {
+      "id": "portal-fonts",
+      "file": "website/src/index.css",
+      "type": "fonts",
+      "license": "system font stack (no bundled webfonts)",
+      "note": "The portal ships no third-party font files; 3D labels use DOM overlays to avoid remote font fetches."
+    }
+  ],
+  "referenceSites": [
+    {
+      "name": "Sample Web Site (uploaded archive)",
+      "usage": "Layout inspiration only (module groups, worksheets, client-side sandbox pattern). No code, content, or assets copied; scraper artifacts (hts-cache style files) deliberately excluded from this repository.",
+      "license": "not used"
+    }
+  ]
+}

@@ -1,0 +1,337 @@
+{
+  "kind": "flask-foundations-quiz-bank",
+  "version": 1,
+  "items": [
+    {
+      "id": "q01",
+      "module": "request-cycle",
+      "difficulty": "easy",
+      "question": "What are the five stages of the request/response cycle, in order?",
+      "options": [
+        "Request → Route → View → Template/JSON → Response",
+        "Route → Request → Template → View → Response",
+        "Request → View → Route → Response → Template",
+        "Template → Request → Router → Response → View"
+      ],
+      "answerIndex": 0,
+      "rationale": "The browser sends a request; the router matches it to a declared rule; the view runs (auth, validation, data); a template or JSON structure is built; Flask wraps the result in an HTTP response. Chapter 1, Figure 1.1."
+    },
+    {
+      "id": "q02",
+      "module": "request-cycle",
+      "difficulty": "medium",
+      "question": "Which parts of a web application does Flask's core deliberately NOT ship?",
+      "options": [
+        "URL routing and templating",
+        "Request and response objects",
+        "A database layer, a user system, and an admin generator",
+        "The development server"
+      ],
+      "answerIndex": 2,
+      "rationale": "Micro means scope, not capability: the core does routing, request/response, and Jinja templating. Everything else — data layer, auth, admin — is your explicit choice, which is why the book teaches each one."
+    },
+    {
+      "id": "q03",
+      "module": "routing",
+      "difficulty": "easy",
+      "question": "A request for /tasks/abc hits the route @bp.route(\"/tasks/<int:task_id>\"). What happens?",
+      "options": [
+        "The view runs with task_id = 'abc' and raises ValueError → 500",
+        "The router rejects the segment before the view runs → 404",
+        "Flask coerces 'abc' to 0 → 200",
+        "405 Method Not Allowed"
+      ],
+      "answerIndex": 1,
+      "rationale": "Converters constrain segments at the router: <int:...> only matches digits, so a non-digit segment produces a 404 without the view ever executing (Chapter 3)."
+    },
+    {
+      "id": "q04",
+      "module": "routing",
+      "difficulty": "medium",
+      "question": "Why are TaskPilot's delete and status endpoints POST-only?",
+      "options": [
+        "POST is faster than GET",
+        "GET requests are triggered by crawlers, link previews, and prefetchers — a GET-able delete destroys data by accident",
+        "Flask requires POST for database writes",
+        "POST bodies can carry more data"
+      ],
+      "answerIndex": 1,
+      "rationale": "GETs are fired by things you do not control. State changes ride POST only — the first defense line before CSRF tokens (Chapters 3 and 5)."
+    },
+    {
+      "id": "q05",
+      "module": "routing",
+      "difficulty": "hard",
+      "question": "Which status code preserves the HTTP method across a redirect?",
+      "options": ["302 Found", "303 See Other", "307/308 Temporary/Permanent Redirect", "301 Moved Permanently"],
+      "answerIndex": 2,
+      "rationale": "302/303 let browsers turn POST into GET (which Post/Redirect/Get exploits); 307 and 308 preserve the method — the correct choice for moved API endpoints (Chapter 3, DD note)."
+    },
+    {
+      "id": "q06",
+      "module": "templates",
+      "difficulty": "easy",
+      "question": "What does Jinja's auto-escaping do to a task title containing <script>alert(1)</script>?",
+      "options": [
+        "Renders the alert — templates execute scripts by default",
+        "Renders the text harmlessly by escaping < > & and quotes",
+        "Raises a TemplateError at render time",
+        "Strips the tag entirely"
+      ],
+      "answerIndex": 1,
+      "rationale": "Auto-escaping HTML-escapes every {{ }} output, neutralizing injected markup — the default XSS defense. Only | safe bypasses it, and only on markup you generated (Chapter 4)."
+    },
+    {
+      "id": "q07",
+      "module": "templates",
+      "difficulty": "medium",
+      "question": "A flash message is shown after a redirect. What happens when the user refreshes?",
+      "options": [
+        "It appears again on every refresh",
+        "It disappears — flashes are consumed on first display",
+        "It becomes an error banner",
+        "It moves to the browser's notification area"
+      ],
+      "answerIndex": 1,
+      "rationale": "Flashes live in the signed session and are consumed by get_flashed_messages on first render — that is why refresh after a Post/Redirect/Get success feels calm (Chapter 4)."
+    },
+    {
+      "id": "q08",
+      "module": "templates",
+      "difficulty": "medium",
+      "question": "Template inheritance centralizes…",
+      "options": [
+        "The head/stylesheet link, nav, flash area, and footer — one place to change each",
+        "Only CSS files",
+        "The database schema",
+        "Route registration"
+      ],
+      "answerIndex": 0,
+      "rationale": "base.html owns the skeleton and pages fill named blocks; a nav change becomes a one-file diff instead of fifteen hand-copied shells (Chapter 4)."
+    },
+    {
+      "id": "q09",
+      "module": "forms",
+      "difficulty": "easy",
+      "question": "Where does Flask expose HTML form fields, query-string parameters, and JSON bodies respectively?",
+      "options": [
+        "request.args, request.form, request.get_json()",
+        "request.form, request.args, request.get_json()",
+        "request.POST, request.GET, request.BODY",
+        "request.data for all three"
+      ],
+      "answerIndex": 1,
+      "rationale": "Form-encoded POST bodies land on request.form; query strings on request.args; JSON via request.get_json() (silent=True returns None on bad JSON) — Chapter 5."
+    },
+    {
+      "id": "q10",
+      "module": "forms",
+      "difficulty": "easy",
+      "question": "Why redirect after a successful form POST (Post/Redirect/Get)?",
+      "options": [
+        "It makes the server faster",
+        "So refresh and back buttons cannot replay the write — history holds GET requests only",
+        "It is required by HTTP/1.1",
+        "To avoid CSRF"
+      ],
+      "answerIndex": 1,
+      "rationale": "Without PRG, refreshing re-sends the POST and duplicates the task. Redirecting to a GET page breaks the replay chain; the flash confirms the action once (Chapter 5)."
+    },
+    {
+      "id": "q11",
+      "module": "forms",
+      "difficulty": "medium",
+      "question": "The form has maxlength=\"120\" and required on the title. Why does the server still validate?",
+      "options": [
+        "It does not — client validation is sufficient",
+        "Because the network carries arbitrary bytes: curl, scripts, and proxies do not obey HTML attributes",
+        "Only for SEO",
+        "To make the page load faster"
+      ],
+      "answerIndex": 1,
+      "rationale": "Client hints are UX. Enforcement lives server-side — proven by curl submitting an invalid form and receiving the error page (Chapter 5's verification step)."
+    },
+    {
+      "id": "q12",
+      "module": "data",
+      "difficulty": "medium",
+      "question": "What does PRAGMA foreign_keys = ON in get_db() accomplish?",
+      "options": [
+        "Speeds up SELECTs",
+        "Enables foreign-key enforcement per connection — without it, ON DELETE CASCADE does nothing",
+        "Encrypts the database file",
+        "Disables CHECK constraints"
+      ],
+      "answerIndex": 1,
+      "rationale": "SQLite disables foreign keys by default per connection; the pragma in get_db() is what makes the schema's REFERENCES ... ON DELETE CASCADE real (Chapter 6)."
+    },
+    {
+      "id": "q13",
+      "module": "data",
+      "difficulty": "easy",
+      "question": "Which line defends against SQL injection?",
+      "options": [
+        "db.execute(f\"... WHERE owner_id = {user_id}\")",
+        "db.execute(\"... WHERE owner_id = ?\", (user_id,))",
+        "Stripping quotes from user input before concatenation",
+        "Encoding the query in base64"
+      ],
+      "answerIndex": 1,
+      "rationale": "Parameterisation sends data in a separate channel from code, so input can never be parsed as SQL logic. Sanitization lists are weaker — they miss payloads (Chapter 6, Lab 5)."
+    },
+    {
+      "id": "q14",
+      "module": "data",
+      "difficulty": "medium",
+      "question": "A row inserts without error but never appears. What was skipped?",
+      "options": [
+        "The PRAGMA",
+        "db.commit() — SQLite holds the write in an implicit transaction until commit",
+        "row_factory = sqlite3.Row",
+        "The schema migration"
+      ],
+      "answerIndex": 1,
+      "rationale": "Writes open an implicit transaction held until commit; without it the row vanishes when the connection closes at request end (Chapter 6; pinned by tests asserting post-request state)."
+    },
+    {
+      "id": "q15",
+      "module": "structure",
+      "difficulty": "medium",
+      "question": "What problem does create_app(test_config=None) solve for tests?",
+      "options": [
+        "It makes tests run faster",
+        "Each test builds a fully configured app (temp database, test secret) without mutating a shared global",
+        "It removes the need for blueprints",
+        "It disables logging in tests"
+      ],
+      "answerIndex": 1,
+      "rationale": "The factory returns a fresh instance per call, so tests are isolated and order-independent — the foundation of the 48-test suite (Chapter 7, 10)."
+    },
+    {
+      "id": "q16",
+      "module": "structure",
+      "difficulty": "hard",
+      "question": "Why do blueprint imports sit inside the factory function?",
+      "options": [
+        "It is a style preference",
+        "It dissolves the circular import: features import Flask primitives, the factory imports features after app exists",
+        "Because Python forbids top-level imports in packages",
+        "To speed up app startup"
+      ],
+      "answerIndex": 1,
+      "rationale": "Module-level import cycles produce ImportError: cannot import name 'app'. Dependencies point from features toward infrastructure, never sideways or back up (Chapter 7)."
+    },
+    {
+      "id": "q17",
+      "module": "auth",
+      "difficulty": "easy",
+      "question": "Why hash passwords instead of encrypting them?",
+      "options": [
+        "Hashes are shorter",
+        "Storage must be one-way: a leak yields salted, slow hashes an attacker must brute-force; encryption is reversible with the key",
+        "Encryption is not available in Python",
+        "Hashes sort better in databases"
+      ],
+      "answerIndex": 1,
+      "rationale": "Werkzeug's generate_password_hash produces salted, deliberately slow hashes verified by re-derivation — the tests assert plaintext never lands in the table (Chapter 8)."
+    },
+    {
+      "id": "q18",
+      "module": "auth",
+      "difficulty": "hard",
+      "question": "Why does login call session.clear() before setting session['user_id']?",
+      "options": [
+        "To free memory",
+        "To prevent session fixation — an attacker-preset session id is discarded before identity is attached",
+        "To log the user out first",
+        "Because Flask requires an empty session before writes"
+      ],
+      "answerIndex": 1,
+      "rationale": "Both login and logout start from a cleared session; fixation (pre-setting a known session id) gains nothing when login issues a fresh one (Chapter 8)."
+    },
+    {
+      "id": "q19",
+      "module": "auth",
+      "difficulty": "hard",
+      "question": "A login URL uses ?next=//evil.example. What does TaskPilot's guard do?",
+      "options": [
+        "Redirects there — it is a valid absolute URL",
+        "Rejects targets starting with // and falls back to url_for('tasks.index')",
+        "Blocks the login entirely",
+        "Encodes it in base64 first"
+      ],
+      "answerIndex": 1,
+      "rationale": "_safe_next accepts only same-site absolute paths (starting with '/' but not '//'). Protocol-relative //host reads as a foreign origin — the open-redirect trap, pinned by a test (Chapter 8)."
+    },
+    {
+      "id": "q20",
+      "module": "api",
+      "difficulty": "medium",
+      "question": "What must accompany a 201 Created response in TaskPilot's API?",
+      "options": [
+        "An empty body",
+        "A Location header naming the created resource, plus its JSON representation",
+        "A Set-Cookie header",
+        "A Retry-After header"
+      ],
+      "answerIndex": 1,
+      "rationale": "201 + Location lets clients learn the new resource's URL without reconstructing it — the contract is executed by tests/test_api.py (Chapter 9)."
+    },
+    {
+      "id": "q21",
+      "module": "api",
+      "difficulty": "medium",
+      "question": "Why does a request for another user's task return 404 instead of 403?",
+      "options": [
+        "403 is reserved for admins",
+        "To avoid confirming the resource's existence — the response is identical whether the id is missing or foreign",
+        "Flask cannot return 403",
+        "Because the database row is deleted"
+      ],
+      "answerIndex": 1,
+      "rationale": "404-by-ownership denies enumerators a signal; ownership is enforced by the owner_id predicate in the query itself (Chapters 8 and 9)."
+    },
+    {
+      "id": "q22",
+      "module": "ship",
+      "difficulty": "easy",
+      "question": "Why must debug=True never run in production?",
+      "options": [
+        "It renders pages slowly",
+        "Its interactive console lets anyone who can reach the page execute code — a remote shell",
+        "It conflicts with gunicorn's workers",
+        "It disables HTTPS"
+      ],
+      "answerIndex": 1,
+      "rationale": "The debugger's traceback console is code execution by network reachability; Werkzeug's PIN is not a boundary. Production runs gunicorn behind HTTPS with the debugger off (Chapters 2 and 11, Lab 9)."
+    },
+    {
+      "id": "q23",
+      "module": "ship",
+      "difficulty": "medium",
+      "question": "What does gunicorn's launch string \"taskpilot:create_app()\" demonstrate?",
+      "options": [
+        "gunicorn requires a module named taskpilot",
+        "The factory returns a fully configured WSGI callable per worker — configuration is an argument, not a global",
+        "That Flask apps cannot run without gunicorn",
+        "That SECRET_KEY must be in the command line"
+      ],
+      "answerIndex": 1,
+      "rationale": "WSGI servers need an application callable; the factory hands one over with worker-scoped configuration — the same property that made tests isolated (Chapters 11 and 15)."
+    },
+    {
+      "id": "q24",
+      "module": "ship",
+      "difficulty": "hard",
+      "question": "Which statement about SQLite → PostgreSQL migration is true?",
+      "options": [
+        "The SQL must be rewritten from scratch",
+        "Parameterised queries port nearly verbatim; the tests tell you what broke — move when multi-machine concurrent writes or server-side features are needed",
+        "You must abandon the factory pattern first",
+        "SQLite is never production-appropriate"
+      ],
+      "answerIndex": 1,
+      "rationale": "Standard SQL plus placeholders ports cleanly; the migration triggers are workload changes (concurrent writers, access control, point-in-time recovery) — Chapters 6, 11, and 15."
+    }
+  ]
+}
