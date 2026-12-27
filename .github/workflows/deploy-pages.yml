@@ -82,6 +82,7 @@ jobs:
         working-directory: website
         env:
           PLAYWRIGHT_BASE: /${{ github.event.repository.name }}/
+          VITE_BASE: /${{ github.event.repository.name }}/
         run: |
           # Serve dist under the same base path Pages will use.
           npx vite preview --port 4173 --strictPort &
